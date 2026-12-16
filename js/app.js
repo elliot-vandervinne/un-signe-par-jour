@@ -27,11 +27,12 @@ fetch(
       })
       .then((wikiData) => {
         document.getElementById("titre").textContent = data[numero].titre;
-        document.getElementById("description").textContent = wikiData.extract;
+        document.getElementById("texte").textContent = wikiData.extract;
+        document.getElementById("description").textContent = wikiData.description;
       });
   })
   .catch((error) => {
     console.error("Error fetching data:", error);
-    document.getElementById("description").textContent =
+    document.getElementById("texte").textContent =
       "Erreur lors de la récupération des données.";
   });
