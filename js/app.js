@@ -12,10 +12,19 @@ fetch(
     const numero = jours % data.length;
 
     console.log(data[numero].titre);
-    fetch(
-        'https://fr.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(data[numero].titre)
+    return fetch(
+      "https://fr.wikipedia.org/api/rest_v1/page/summary/" +
+        encodeURIComponent(data[numero].titre),
     )
-      .then((response) => response.json())
+      .then((response) => {
+        if (response.ok) {
+          return response.json();
+        } else {
+          throw new Error(
+            "Erreur lors de la récupération des données Wikipedia.",
+          );
+        }
+      })
       .then((wikiData) => {
         document.getElementById("titre").textContent = data[numero].titre;
         document.getElementById("description").textContent = wikiData.extract;
@@ -23,4 +32,6 @@ fetch(
   })
   .catch((error) => {
     console.error("Error fetching data:", error);
+    document.getElementById("description").textContent =
+      "Erreur lors de la récupération des données.";
   });
