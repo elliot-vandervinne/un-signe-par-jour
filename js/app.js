@@ -31,6 +31,7 @@ fetch(
         document.getElementById("description").textContent = wikiData.description;
         document.getElementById("image").src = wikiData.thumbnail?.source || "";
         document.getElementById("image").hidden = !wikiData.thumbnail?.source;
+        document.getElementById("lien").href = wikiData.content_urls?.desktop?.page || "";
       });
   })
   .catch((error) => {
