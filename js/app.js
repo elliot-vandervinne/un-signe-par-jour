@@ -29,6 +29,7 @@ fetch(
         document.getElementById("titre").textContent = data[numero].titre;
         document.getElementById("texte").textContent = wikiData.extract;
         document.getElementById("description").textContent = wikiData.description;
+        document.getElementById("image").src = wikiData.thumbnail?.source || "";
       });
   })
   .catch((error) => {
