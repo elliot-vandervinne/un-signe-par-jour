@@ -30,6 +30,7 @@ fetch(
         document.getElementById("texte").textContent = wikiData.extract;
         document.getElementById("description").textContent = wikiData.description;
         document.getElementById("image").src = wikiData.thumbnail?.source || "";
+        document.getElementById("image").hidden = !wikiData.thumbnail?.source;
       });
   })
   .catch((error) => {
