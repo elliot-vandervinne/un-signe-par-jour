@@ -7,6 +7,12 @@
     <script src="js/app.js" defer></script>
   </head>
   <body>
+    <nav>
+        <button class="data-ecran" data-ecran="fiche" type="button">Aujourd'hui</button>
+        <button class="data-ecran" data-ecran="carnet" type="button">Carnet</button>
+        <button class="data-ecran" data-ecran="reglages" type="button">Réglages</button>
+    </nav>
+    <section id="fiche">
     <h1 id="titre"></h1>
     <p id="description"></p>
     <img id="image" alt="">
@@ -17,13 +23,14 @@
         <textarea name="note" id="note" required maxlength="500"></textarea>
         <button type="submit">Garder</button>
     </form>
-    <p id="message"></p>
-     <section id="carnet">
+    <p id="fiche-message"></p>
+    </section>
+     <section id="carnet" hidden>
             <h2>Carnet</h2>
             <ul id="carnet-liste"></ul>
             <p id="carnet-message"></p>
         </section>
-    <section id="reglages">
+    <section id="reglages" hidden>
         <h2>Réglages</h2>
         <form id="reglages-form">
             <label for="cle-saisie">Clé d'écriture</label>
@@ -32,6 +39,5 @@
         </form>
         <p id="reglages-message"></p>
     </section>
-
   </body>
 </html>

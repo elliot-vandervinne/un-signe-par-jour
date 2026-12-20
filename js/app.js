@@ -48,10 +48,10 @@ fetch(
 
 const cle = localStorage.getItem("cle");
 if (!cle) {
-  document.getElementById("message").textContent = "Pas de clé : va dans Réglages.";
+  document.getElementById("fiche-message").textContent = "Pas de clé : va dans Réglages.";
   return; // on s'arrête là, rien n'est envoyé
 }
-  const info = document.getElementById("message");
+  const info = document.getElementById("fiche-message");
   const champ = document.getElementById("note");
 fetch("api/carnet.php", {
   method: "POST",
@@ -99,3 +99,11 @@ function afficherCarnet() {
     });
 }
 afficherCarnet(); // une première fois, à l'ouverture de la page
+
+document.querySelectorAll(".data-ecran").forEach((bouton) => {
+  bouton.addEventListener("click", () => {
+    document.querySelectorAll("section").forEach((section) => {
+      section.hidden = section.id !== bouton.dataset.ecran;
+    });
+  });
+});
