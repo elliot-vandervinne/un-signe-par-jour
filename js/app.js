@@ -39,3 +39,36 @@ fetch(
     document.getElementById("texte").textContent =
       "Erreur lors de la récupération des données.";
   });
+
+  document.getElementById("carnet-form").addEventListener("submit", (event) => {
+  event.preventDefault(); // sans ça, le navigateur recharge la page
+  const note = document.getElementById("note").value;
+  const titre = document.getElementById("titre").textContent;
+  console.log(note);
+
+const cle = localStorage.getItem("cle","ta phrase");
+if (!cle) {
+  document.getElementById("message").textContent = "Pas de clé : va dans Réglages.";
+  return; // on s'arrête là, rien n'est envoyé
+}
+  const info = document.getElementById("message");
+  const champ = document.getElementById("note");
+fetch("api/carnet.php", {
+  method: "POST",
+  headers: { "Content-Type": "application/json", "X-Cle": cle },
+  body: JSON.stringify({ titre: titre, note: note }),
+})
+
+
+
+  .then((response) => {
+    if (response.status === 201) {
+      info.textContent = "Gardé dans le carnet !";
+      champ.value = "";
+    } else if (response.status === 401) {
+      info.textContent = "Clé refusée : vérifie tes réglages.";
+    } else {
+      info.textContent = "Note refusée : vide ou trop longue.";
+    }
+  })  .catch(() => { info.textContent = "Erreur lors de l'envoi des données."; });
+});                                
