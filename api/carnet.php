@@ -30,6 +30,24 @@ function exiger_la_cle($cle_ecriture)
 }
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     exiger_la_cle($cle_ecriture);
+    $texte = file_get_contents('php://input');  
+$recu  = json_decode($texte, true); // un tableau : $recu['titre'] vaut le titre envoyé en JSON
+    if (isset($recu['titre'], $recu['note'])) {
+        if (mb_strlen($recu['titre']) === 0 || mb_strlen($recu['titre']) > 200) {
+            repondre(array('erreur' => 'Titre vide ou trop long'), 400);
+        }
+        if (mb_strlen($recu['note']) === 0 || mb_strlen($recu['note']) > 500) {
+            repondre(array('erreur' => 'Note vide ou trop longue'), 400);
+        }
+        $stmt = $pdo->prepare('INSERT INTO carnet (titre, note) VALUES (?, ?)');
+        if ($stmt->execute([$recu['titre'], $recu['note']])) {
+            repondre(array('message' => 'Ajout réussi'), 201);
+        } 
+        }
+        else {
+    repondre(array('erreur' => 'Données manquantes'), 400);
+}
+
 }
 $requete = $pdo->query('SELECT id, titre, note, garde_le FROM carnet ORDER BY garde_le DESC');
 $carnet = $requete->fetchAll();
