@@ -46,7 +46,7 @@ fetch(
   const titre = document.getElementById("titre").textContent;
   console.log(note);
 
-const cle = localStorage.getItem("cle","ta phrase");
+const cle = localStorage.getItem("cle");
 if (!cle) {
   document.getElementById("message").textContent = "Pas de clé : va dans Réglages.";
   return; // on s'arrête là, rien n'est envoyé
@@ -72,3 +72,11 @@ fetch("api/carnet.php", {
     }
   })  .catch(() => { info.textContent = "Erreur lors de l'envoi des données."; });
 });                                
+
+document.getElementById("reglages-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const champ = document.getElementById("cle-saisie");
+  localStorage.setItem("cle", champ.value); // garde la valeur dans le navigateur
+  champ.value = "";                         // vide le champ : la valeur ne reste pas affichée
+  document.getElementById("reglages-message").textContent = "Clé enregistrée.";
+});
