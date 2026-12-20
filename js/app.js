@@ -107,3 +107,7 @@ document.querySelectorAll(".data-ecran").forEach((bouton) => {
     });
   });
 });
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js");
+}
