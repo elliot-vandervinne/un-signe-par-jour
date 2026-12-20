@@ -65,6 +65,7 @@ fetch("api/carnet.php", {
     if (response.status === 201) {
       info.textContent = "Gardé dans le carnet !";
       champ.value = "";
+      afficherCarnet(); // met à jour la liste du carnet après l'ajout d'une note
     } else if (response.status === 401) {
       info.textContent = "Clé refusée : vérifie tes réglages.";
     } else {
@@ -80,3 +81,21 @@ document.getElementById("reglages-form").addEventListener("submit", (event) => {
   champ.value = "";                         // vide le champ : la valeur ne reste pas affichée
   document.getElementById("reglages-message").textContent = "Clé enregistrée.";
 });
+
+function afficherCarnet() {
+  fetch("api/carnet.php")
+    .then((response) => response.json())
+    .then((reponse) => {
+      const liste = document.getElementById("carnet-liste");
+      liste.textContent = ""; // vide la liste avant de la remplir
+      reponse.data.forEach((signe) => {
+        const li = document.createElement("li"); // crée un <li> vide
+        li.textContent = signe.titre + " : " + signe.note + " (" + signe.garde_le + ")"; // y met du texte
+        liste.append(li); // l'ajoute dans la liste
+      });
+    })
+    .catch(() => {
+      document.getElementById("carnet-message").textContent = "Pas de réseau : liste indisponible.";
+    });
+}
+afficherCarnet(); // une première fois, à l'ouverture de la page
