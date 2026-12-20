@@ -1,8 +1,37 @@
 <?php
 header('Content-Type: application/json; charset=utf-8');
 require __DIR__ . '/connexion.php';
-
+// Envoie un tableau PHP en JSON, avec un code HTTP, puis arrête le script.
+function repondre($donnees, $code = 200)
+{
+    $json = json_encode($donnees, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
+    if ($json === false) {
+        $code = 500;
+        $json = json_encode(array('erreur' => json_last_error_msg()));
+    }
+    http_response_code($code);
+    echo $json;
+    exit;
+}
+// Vérifie la clé envoyée dans l'en-tête X-Cle. Sans elle, ou fausse : 401, et rien d'autre ne se passe.
+// hash_equals compare en temps constant : la durée de la réponse ne trahit pas les premières lettres justes.
+function exiger_la_cle($cle_ecriture)
+{
+    // Clé du modèle, trop courte ou absente : personne n'écrit, pas même avec elle.
+    // Sans ce garde-fou, la phrase de identifiants.exemple.php, publique sur GitHub, ouvrirait votre base.
+    if (!is_string($cle_ecriture) || strlen($cle_ecriture) < 16
+        || $cle_ecriture === 'remplacez-par-votre-phrase-secrete') {
+        repondre(array('erreur' => 'Clé d\'écriture non configurée sur le serveur'), 500);
+    }
+    $cle = isset($_SERVER['HTTP_X_CLE']) ? $_SERVER['HTTP_X_CLE'] : '';
+    if ($cle === '' || !hash_equals($cle_ecriture, $cle)) {
+        repondre(array('erreur' => 'Clé absente ou incorrecte'), 401);
+    }
+}
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    exiger_la_cle($cle_ecriture);
+}
 $requete = $pdo->query('SELECT id, titre, note, garde_le FROM carnet ORDER BY garde_le DESC');
 $carnet = $requete->fetchAll();
 
-echo json_encode(array('data' => $carnet), JSON_UNESCAPED_UNICODE);
+repondre(array('data' => $carnet));
