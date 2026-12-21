@@ -14,7 +14,27 @@ self.addEventListener("activate", () => {
 });
 
 self.addEventListener("fetch", (event) => {
+  if (event.request.method === "GET" && event.request.url.includes("api/carnet.php")) {
   event.respondWith(
-    fetch(event.request).catch(() => caches.match(event.request))
+    fetch(event.request)
+      .then((reponse) => {
+        if (reponse.ok) {
+          const copie = reponse.clone();
+          caches.open(RESERVE).then((cache) => cache.put(event.request, copie));
+        }
+        return reponse;
+      })
+      .catch(() => caches.match(event.request))
+  );
+  return;
+}
+  event.respondWith(
+    caches.match(event.request).then((trouve) => {
+      if (!trouve) {
+        console.log("Fichier non trouvé dans le cache :", event.request.url);
+      }
+      return trouve || fetch(event.request);
+    })
   );
 });
+
