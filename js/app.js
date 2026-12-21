@@ -11,7 +11,7 @@ fetch(
     const jours = Math.round(ecart / 86400000);
     const numero = jours % data.length;
 
-    console.log(data[numero].titre);
+        document.getElementById("titre").textContent = data[numero].titre;
     return fetch(
       "https://fr.wikipedia.org/api/rest_v1/page/summary/" +
         encodeURIComponent(data[numero].titre),
@@ -26,7 +26,6 @@ fetch(
         }
       })
       .then((wikiData) => {
-        document.getElementById("titre").textContent = data[numero].titre;
         document.getElementById("texte").textContent = wikiData.extract;
         document.getElementById("description").textContent = wikiData.description;
         document.getElementById("image").src = wikiData.thumbnail?.source || "";
@@ -37,7 +36,7 @@ fetch(
   .catch((error) => {
     console.error("Error fetching data:", error);
     document.getElementById("texte").textContent =
-      "Erreur lors de la récupération des données.";
+      "L'article du jour n'est pas disponible. Vérifie ta connexion.";
   });
 
   document.getElementById("carnet-form").addEventListener("submit", (event) => {
@@ -84,8 +83,12 @@ document.getElementById("reglages-form").addEventListener("submit", (event) => {
 
 function afficherCarnet() {
   fetch("api/carnet.php")
-    .then((response) => response.json())
-    .then((reponse) => {
+.then((response) => {
+  const date = new Date(response.headers.get("Date"));
+  document.getElementById("carnet-message").textContent =
+    "Signes reçus le " + date.toLocaleString("fr-BE");
+  return response.json();
+})    .then((reponse) => {
       const liste = document.getElementById("carnet-liste");
       liste.textContent = ""; // vide la liste avant de la remplir
       reponse.data.forEach((signe) => {
