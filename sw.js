@@ -14,8 +14,10 @@ self.addEventListener("activate", () => {
 });
 
 self.addEventListener("fetch", (event) => {
-  if (event.request.method === "GET" && event.request.url.includes("api/carnet.php")) {
-  event.respondWith(
+const adresse = event.request.url;
+const aGarder = adresse.includes("api/carnet.php") || adresse.includes(  "https://opensheet.elk.sh/1Sq59GOMNevGhye0TBewLwvP-P3LQoI5QBkAu-P_yBM0/signe") || adresse.includes("https://fr.wikipedia.org/api/rest_v1/page/summary/");
+
+if (event.request.method === "GET" && aGarder) {  event.respondWith(
     fetch(event.request)
       .then((reponse) => {
         if (reponse.ok) {
