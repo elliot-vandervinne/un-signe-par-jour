@@ -1,7 +1,7 @@
 <?php
 set_exception_handler(function ($erreur) {
     http_response_code(500);
-    echo json_encode(array('erreur' => 'Les recettes sont en panne'));
+    echo json_encode(array('erreur' => 'Les signes sont en panne'));
 });
 header('Content-Type: application/json; charset=utf-8');
 require __DIR__ . '/connexion.php';
