@@ -1,3 +1,4 @@
+let alerte = "L'article du jour n'est pas disponible. Vérifie ta connexion.";
 fetch(
   "https://opensheet.elk.sh/1Sq59GOMNevGhye0TBewLwvP-P3LQoI5QBkAu-P_yBM0/signe",
 )
@@ -20,6 +21,11 @@ fetch(
         if (response.ok) {
           return response.json();
         } else {
+          if (response.status === 404) {
+            alerte = "L'article du jour n'a pas été trouvé sur Wikipédia.";
+          } else if (response.status === 429) {
+            alerte = "Trop de requêtes : réessaie plus tard.";
+          }
           throw new Error(
             "Erreur lors de la récupération des données Wikipedia.",
           );
@@ -43,7 +49,7 @@ if (wikiData.type === "disambiguation") {
   .catch((error) => {
     console.error("Error fetching data:", error);
     document.getElementById("texte").textContent =
-      "L'article du jour n'est pas disponible. Vérifie ta connexion.";
+    alerte;
   });
 
   document.getElementById("carnet-form").addEventListener("submit", (event) => {
