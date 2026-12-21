@@ -1,6 +1,6 @@
 // sw.js : tourne en arrière-plan, à part de la page
 const RESERVE = "signe-v1";
-const FICHIERS = ["./", "js/app.js", "icons/icone-192.png", "icons/icone-512.png", "manifest.webmanifest"];
+const FICHIERS = ["./", "js/app.js", "icons/icone-192.png", "icons/icone-512.png", "manifest.webmanifest", "css/style.css"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

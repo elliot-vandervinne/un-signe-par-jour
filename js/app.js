@@ -116,7 +116,7 @@ function afficherCarnet() {
 }
 afficherCarnet(); // une première fois, à l'ouverture de la page
 
-document.querySelectorAll(".data-ecran").forEach((bouton) => {
+document.querySelectorAll("[data-ecran]").forEach((bouton) => {
   bouton.addEventListener("click", () => {
     document.querySelectorAll("section").forEach((section) => {
       section.hidden = section.id !== bouton.dataset.ecran;

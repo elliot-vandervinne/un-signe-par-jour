@@ -1,0 +1,9 @@
+// _menu.scss
+.menu {
+  padding: 16px;
+
+  &__bouton {
+    border: 2px solid $couleur-accent;
+    background: $couleur-fond;
+  }
+}
