@@ -26,7 +26,14 @@ fetch(
         }
       })
       .then((wikiData) => {
-        document.getElementById("texte").textContent = wikiData.extract;
+const zone = document.getElementById("texte");
+if (wikiData.type === "disambiguation") {
+  zone.textContent = "Cette page présente plusieurs sujets.";
+} else if (!wikiData.extract) {
+  zone.textContent = "Cette page n'a pas encore de texte.";
+} else {
+  zone.textContent = wikiData.extract;
+}
         document.getElementById("description").textContent = wikiData.description;
         document.getElementById("image").src = wikiData.thumbnail?.source || "";
         document.getElementById("image").hidden = !wikiData.thumbnail?.source;
