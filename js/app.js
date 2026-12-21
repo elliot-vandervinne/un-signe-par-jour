@@ -118,12 +118,15 @@ if ("serviceWorker" in navigator) {
 document.getElementById("partager").addEventListener("click", () => {
   const titre = document.getElementById("titre").textContent;
   const lien = document.getElementById("lien").href;
+  if (!lien) {
+    document.getElementById("partager-message").textContent = "Pas de lien à partager.";
+    return;
+  }
   if (navigator.share) {
     navigator.share({ title: titre, url: lien }).catch(() => {});
   } else {
-    document.getElementById("partager-message").textContent = "Partage annulé.";
-  }
   navigator.clipboard.writeText(lien).then(() => {
     document.getElementById("partager-message").textContent = "Adresse copiée.";
   });
+  }
 });
