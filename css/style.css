@@ -1,12 +1,37 @@
 body {
   background: #ffffff;
   color: #000000;
+  font-family: Arial, sans-serif;
 }
 
 .menu {
   padding: 16px;
 }
 .menu__bouton {
+  border: 2px solid #666666;
+  background: #ffffff;
+}
+
+.fiche {
+  max-width: 640px;
+  padding: 16px;
+}
+.fiche__titre {
+  font-size: 2em;
+  margin-bottom: 0.5em;
+}
+.fiche__description {
+  font-style: italic;
+  margin-bottom: 1em;
+}
+.fiche__image {
+  max-width: 100%;
+  margin-bottom: 1em;
+}
+.fiche__texte {
+  margin-bottom: 1em;
+}
+.fiche__bouton {
   border: 2px solid #666666;
   background: #ffffff;
 }
