@@ -35,3 +35,24 @@ body {
   border: 2px solid #666666;
   background: #ffffff;
 }
+
+.carnet {
+  max-width: 640px;
+  padding: 16px;
+}
+.carnet__liste {
+  list-style: none;
+  padding: 0;
+}
+
+.reglages {
+  max-width: 640px;
+  padding: 16px;
+}
+.reglages__champ {
+  margin-bottom: 1em;
+}
+.reglages__bouton {
+  border: 2px solid #666666;
+  background: #ffffff;
+}

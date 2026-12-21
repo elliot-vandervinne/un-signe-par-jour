@@ -1,0 +1,11 @@
+.reglages {
+    max-width: 640px;
+    padding: 16px;
+  &__champ {
+    margin-bottom: 1em;
+  }
+  &__bouton {
+    border: 2px solid $couleur-accent;
+    background: $couleur-fond;
+  }
+}
