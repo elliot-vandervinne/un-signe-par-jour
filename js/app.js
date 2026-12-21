@@ -114,3 +114,16 @@ document.querySelectorAll(".data-ecran").forEach((bouton) => {
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js");
 }
+
+document.getElementById("partager").addEventListener("click", () => {
+  const titre = document.getElementById("titre").textContent;
+  const lien = document.getElementById("lien").href;
+  if (navigator.share) {
+    navigator.share({ title: titre, url: lien }).catch(() => {});
+  } else {
+    document.getElementById("partager-message").textContent = "Partage annulé.";
+  }
+  navigator.clipboard.writeText(lien).then(() => {
+    document.getElementById("partager-message").textContent = "Adresse copiée.";
+  });
+});
