@@ -12,9 +12,18 @@
 - Corrections : j'ai ajouté l'accolade ouvrante manquante dans le code JavaScript.
 - Ce que j'ai compris : le .catch sert à gérer les erreurs lors de la récupération des données, que ce soit depuis Google Sheets ou Wikipedia.
 
+## Dimanche 20 décembre 2026 - La clé, le carnet et l'installation
+- Objectif : enregistrer nos signes préférés avec une note, et depuis le téléphone.
+- Demandes à l'assistant : rappeler où j'en étais, vérifier mon code et faire les commits, recadrer ma photo pour en faire les deux icônes.
+- Échecs : ma clé s'est retrouvée dans app.js. Sur GitHub, des bots ou des gens auraient été la prendre pour l'utiliser.
+- Corrections : j'ai mis la clé dans identifiants.php. Dans app.js, la clé n'est plus écrite : l'appli la lit dans localStorage, parce que je la tape une fois dans Réglages.
+- Refus : l'assistant a refusé d'écrire PILOTAGE.md à ma place, pour que je sache ce que j'ai fait et compris.
+
 ## Lundi 21 décembre 2026 - Hors ligne, partage et mise en ligne
 - Objectif : pouvoir partager.
 - Demandes à l'assistant : vérifier le code au fur et à mesure et commiter.
 - Échecs : la clé dans l'app mobile, car j'ai juste mal écrit plusieurs fois.
 - Corrections : j'ai été plus lentement.
-- Ce que j'ai compris : l'appli s'ouvre sans internet parce que c'est en cache.
+- Deuxième échec : les boutons du menu ne marchaient plus parce que j'avais enlevé data-ecran, et app.js ne trouvait plus aucun bouton et les clics ne faisaient rien. Je l'ai corrigé en remplaçant ".data-ecran" par "[data-ecran]" dans app.js.
+- Erreur de l'assistant : il a retiré mon icône sans me dire de corriger le manifeste.
+- Ce que j'ai compris : l'appli s'ouvre sans internet parce que sw.js a gardé les fichiers dans le cache, au moment où j'ai ouvert l'app pour la première fois.
