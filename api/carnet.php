@@ -1,4 +1,8 @@
 <?php
+set_exception_handler(function ($erreur) {
+    http_response_code(500);
+    echo json_encode(array('erreur' => 'Les recettes sont en panne'));
+});
 header('Content-Type: application/json; charset=utf-8');
 require __DIR__ . '/connexion.php';
 // Envoie un tableau PHP en JSON, avec un code HTTP, puis arrête le script.
@@ -32,7 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     exiger_la_cle($cle_ecriture);
     $texte = file_get_contents('php://input');  
 $recu  = json_decode($texte, true); // un tableau : $recu['titre'] vaut le titre envoyé en JSON
-    if (isset($recu['titre'], $recu['note'])) {
+    if (isset($recu['titre']) && is_string($recu['titre']) && isset($recu['note']) && is_string($recu['note'])) {
         if (mb_strlen($recu['titre']) === 0 || mb_strlen($recu['titre']) > 200) {
             repondre(array('erreur' => 'Titre vide ou trop long'), 400);
         }
