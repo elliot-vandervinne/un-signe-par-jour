@@ -34,4 +34,7 @@
 - Échecs : dans CLAUDE.md, j'avais écrit que tout le monde peut enregistrer dans le carnet, alors que sans la clé on peut seulement lire les signes.
 - Erreur de l'assistant : il m'avait dit de changer seulement le nom signe-v1, mais il fallait aussi supprimer l'ancien cache.
 - Corrections : dans sw.js, j'ai changé la version et supprimé la version précédente.
-- Ce que j'ai compris : sans la correction, les téléphones seraient restés sur l'ancienne version, parce que sw.js cherche d'abord dans signe-v1, y trouve l'ancienne page et s'arrête là, sans regarder dans signe-v2.
+- Deuxième échec : sur PC, le bouton Partager ne faisait rien, parce que Windows refusait d'ouvrir le menu de partage et que l'appli cachait l'erreur.
+- Deuxième erreur de l'assistant : sa première correction ne marchait pas, on l'a vu en testant avec un vrai clic.
+- Correction : sur un écran tactile, l'appli ouvre le menu de partage. Sur ordinateur, elle copie le lien tout de suite.
+- Ce que j'ai compris : sans la correction de sw.js, les téléphones seraient restés sur l'ancienne version, parce que sw.js cherche d'abord dans signe-v1, y trouve l'ancienne page et s'arrête là, sans regarder dans signe-v2.
