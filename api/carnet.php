@@ -45,7 +45,7 @@ $recu  = json_decode($texte, true); // un tableau : $recu['titre'] vaut le titre
         }
         $stmt = $pdo->prepare('INSERT INTO carnet (titre, note) VALUES (?, ?)');
         if ($stmt->execute([$recu['titre'], $recu['note']])) {
-            repondre(array('message' => 'Ajout réussi'), 201);
+            repondre(array('data' => 'Ajout réussi'), 201);
         } 
         }
         else {

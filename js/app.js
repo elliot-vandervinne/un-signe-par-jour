@@ -56,7 +56,6 @@ if (wikiData.type === "disambiguation") {
   event.preventDefault(); // sans ça, le navigateur recharge la page
   const note = document.getElementById("note").value;
   const titre = document.getElementById("titre").textContent;
-  console.log(note);
 
 const cle = localStorage.getItem("cle");
 if (!cle) {
