@@ -53,6 +53,9 @@ $recu  = json_decode($texte, true); // un tableau : $recu['titre'] vaut le titre
 }
 
 }
+if ($_SERVER['REQUEST_METHOD'] !== 'GET' && $_SERVER['REQUEST_METHOD'] !== 'HEAD') {
+    repondre(array('erreur' => 'Méthode non autorisée'), 405);
+}
 $requete = $pdo->query('SELECT id, titre, note, garde_le FROM carnet ORDER BY garde_le DESC');
 $carnet = $requete->fetchAll();
 

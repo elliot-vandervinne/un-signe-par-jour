@@ -125,6 +125,12 @@ document.querySelectorAll("[data-ecran]").forEach((bouton) => {
 });
 
 if ("serviceWorker" in navigator) {
+  const premiereVisite = !navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (premiereVisite) {
+      location.reload();
+    }
+  });
   navigator.serviceWorker.register("sw.js");
 }
 

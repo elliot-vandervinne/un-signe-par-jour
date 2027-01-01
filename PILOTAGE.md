@@ -39,5 +39,7 @@
 - Correction : sur un écran tactile, l'appli ouvre le menu de partage. Sur ordinateur, elle copie le lien tout de suite.
 - Direction artistique : une fiche d'archive sur fond blanc, tout en noir, avec la police Fira Code. Je voulais Sace, mais c'est une version d'essai, interdite sur un site public.
 - Troisième échec : mon CSS ne changeait pas, parce que Watch Sass n'était pas allumé.
+- Quatrième échec : après une seule visite, l'appli était vide en mode avion, parce que sw.js ne garde pas encore l'article et le carnet pendant qu'il s'installe. L'assistant l'a trouvé en relisant l'énoncé.
+- Correction : à la première visite, la page se recharge une fois toute seule. Et carnet.php refuse maintenant PUT et DELETE avec un code 405.
 - Fait par l'assistant : les blocs Sass avec des trous à remplir, l'icône et la favicon (une esperluette en Fira Code) et la ligne de sw.js qui supprime signe-v3.
 - Ce que j'ai compris : sans la correction de sw.js, les téléphones seraient restés sur l'ancienne version, parce que sw.js cherche d'abord dans signe-v1, y trouve l'ancienne page et s'arrête là, sans regarder dans signe-v2.
