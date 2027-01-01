@@ -1,58 +1,141 @@
+@font-face {
+  font-family: "Fira Code";
+  src: url("../fonts/fira-code.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
 body {
   background: #ffffff;
   color: #000000;
-  font-family: Arial, sans-serif;
+  font-family: "Fira Code", monospace;
+  font-variant-ligatures: none;
+  line-height: 1.5;
+}
+
+textarea,
+input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 8px 0 16px;
+  padding: 12px;
+  border: 1px solid #000000;
+  border-radius: 0;
+  font: inherit;
+}
+
+h2 {
+  margin: 0 0 16px;
 }
 
 .menu {
-  padding: 16px;
+  display: flex;
+  max-width: 672px;
+  margin: 16px;
+  border: 1px solid #000000;
+  font-size: 0.875rem;
 }
 .menu__bouton {
-  border: 2px solid #666666;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid #000000;
+  border-radius: 0;
   background: #ffffff;
+  color: #000000;
+  font: inherit;
+  cursor: pointer;
+}
+.menu__bouton:hover, .menu__bouton:focus-visible {
+  background: #000000;
+  color: #ffffff;
+}
+.menu__bouton {
+  flex: 1;
+  padding: 0 8px;
+  border: 0;
+}
+.menu__bouton:not(:last-child) {
+  border-right: 1px solid #000000;
 }
 
 .fiche {
   max-width: 640px;
+  margin: 16px;
   padding: 16px;
+  border: 1px solid #000000;
 }
 .fiche__titre {
-  font-size: 2em;
-  margin-bottom: 0.5em;
+  margin: 0;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #000000;
+  font-size: clamp(1.5rem, 8vw, 3rem);
+  line-height: 1.1;
 }
 .fiche__description {
-  font-style: italic;
-  margin-bottom: 1em;
+  margin: 0 0 16px;
+  padding: 8px 0;
+  border-bottom: 1px solid #000000;
+}
+.fiche__description:empty {
+  display: none;
 }
 .fiche__image {
   max-width: 100%;
-  margin-bottom: 1em;
+  margin-bottom: 16px;
 }
 .fiche__texte {
-  margin-bottom: 1em;
+  margin: 0;
+  padding-top: 16px;
+  border-top: 1px solid #000000;
 }
 .fiche__bouton {
-  border: 2px solid #666666;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid #000000;
+  border-radius: 0;
   background: #ffffff;
+  color: #000000;
+  font: inherit;
+  cursor: pointer;
+}
+.fiche__bouton:hover, .fiche__bouton:focus-visible {
+  background: #000000;
+  color: #ffffff;
 }
 
 .carnet {
   max-width: 640px;
+  margin: 16px;
   padding: 16px;
+  border: 1px solid #000000;
 }
 .carnet__liste {
-  list-style: none;
+  margin: 0;
   padding: 0;
+  list-style: none;
+}
+.carnet__liste li {
+  padding: 12px 0;
+  border-bottom: 1px solid #000000;
 }
 
 .reglages {
   max-width: 640px;
+  margin: 16px;
   padding: 16px;
-}
-.reglages__champ {
-  margin-bottom: 1em;
+  border: 1px solid #000000;
 }
 .reglages__bouton {
-  border: 2px solid #666666;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid #000000;
+  border-radius: 0;
   background: #ffffff;
+  color: #000000;
+  font: inherit;
+  cursor: pointer;
+}
+.reglages__bouton:hover, .reglages__bouton:focus-visible {
+  background: #000000;
+  color: #ffffff;
 }

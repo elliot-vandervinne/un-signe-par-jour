@@ -1,9 +1,19 @@
 // _menu.scss
 .menu {
-  padding: 16px;
+  display: flex;
+  max-width: 672px;
+  margin: 16px;
+  border: $filet;
+  font-size: 0.875rem;
 
   &__bouton {
-    border: 2px solid $couleur-accent;
-    background: $couleur-fond;
+    @include bouton;
+    flex: 1;
+    padding: 0 8px;
+    border: 0;
+
+    &:not(:last-child) {
+      border-right: $filet;
+    }
   }
 }

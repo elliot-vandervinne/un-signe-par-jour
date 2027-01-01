@@ -1,6 +1,31 @@
 // _base.scss : le style général de la page
+@font-face {
+  font-family: "Fira Code";
+  src: url("../fonts/fira-code.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
 body {
   background: $couleur-fond;
   color: $couleur-texte;
-  font-family: Arial, sans-serif;
+  font-family: $police;
+  font-variant-ligatures: none;
+  line-height: 1.5;
+}
+
+textarea,
+input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 8px 0 16px;
+  padding: 12px;
+  border: $filet;
+  border-radius: 0;
+  font: inherit;
+}
+
+h2 {
+  margin: 0 0 16px;
 }

@@ -1,4 +1,22 @@
 // _variables.scss : les couleurs, à un seul endroit
 $couleur-fond: #ffffff;
 $couleur-texte: #000000;
-$couleur-accent: #666666;
+$couleur-accent: #000000;
+$police: "Fira Code", monospace;
+$filet: 1px solid $couleur-texte;
+@mixin bouton {
+  min-height: 44px;
+  padding: 0 12px;
+  border: $filet;
+  border-radius: 0;
+  background: $couleur-fond;
+  color: $couleur-texte;
+  font: inherit;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background: $couleur-texte;
+    color: $couleur-fond;
+  }
+}

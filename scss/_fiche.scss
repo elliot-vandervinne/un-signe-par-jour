@@ -1,28 +1,40 @@
 // _fiche.scss
 .fiche {
-        max-width: 640px;
+  max-width: 640px;
+  margin: 16px;
   padding: 16px;
+  border: $filet;
+
   &__titre {
-    font-size: 2em;
-    margin-bottom: 0.5em;
+    margin: 0;
+    padding-bottom: 16px;
+    border-bottom: $filet;
+    font-size: clamp(1.5rem, 8vw, 3rem);
+    line-height: 1.1;
   }
 
   &__description {
-    font-style: italic;
-    margin-bottom: 1em;
+    margin: 0 0 16px;
+    padding: 8px 0;
+    border-bottom: $filet;
+
+    &:empty {
+      display: none;
+    }
   }
 
   &__image {
     max-width: 100%;
-    margin-bottom: 1em;
+    margin-bottom: 16px;
   }
 
   &__texte {
-    margin-bottom: 1em;
+    margin: 0;
+    padding-top: 16px;
+    border-top: $filet;
   }
 
   &__bouton {
-    border: 2px solid $couleur-accent;
-    background: $couleur-fond;
+    @include bouton;
   }
 }
