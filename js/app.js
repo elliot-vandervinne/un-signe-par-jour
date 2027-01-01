@@ -135,11 +135,17 @@ document.getElementById("partager").addEventListener("click", () => {
     document.getElementById("partager-message").textContent = "Pas de lien à partager.";
     return;
   }
-  if (navigator.share) {
+
+  function copierSigne() {
+    navigator.clipboard.writeText(lien).then(() => {
+      document.getElementById("partager-message").textContent = "Adresse copiée.";
+    });
+  }
+  const tactile = matchMedia("(pointer: coarse)").matches;
+
+  if (navigator.share && tactile) {
     navigator.share({ title: titre, url: lien }).catch(() => {});
   } else {
-  navigator.clipboard.writeText(lien).then(() => {
-    document.getElementById("partager-message").textContent = "Adresse copiée.";
-  });
+    copierSigne();
   }
 });
