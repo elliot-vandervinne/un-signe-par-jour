@@ -37,4 +37,7 @@
 - Deuxième échec : sur PC, le bouton Partager ne faisait rien, parce que Windows refusait d'ouvrir le menu de partage et que l'appli cachait l'erreur.
 - Deuxième erreur de l'assistant : sa première correction ne marchait pas, on l'a vu en testant avec un vrai clic.
 - Correction : sur un écran tactile, l'appli ouvre le menu de partage. Sur ordinateur, elle copie le lien tout de suite.
+- Direction artistique : une fiche d'archive sur fond blanc, tout en noir, avec la police Fira Code. Je voulais Sace, mais c'est une version d'essai, interdite sur un site public.
+- Troisième échec : mon CSS ne changeait pas, parce que Watch Sass n'était pas allumé.
+- Fait par l'assistant : les blocs Sass avec des trous à remplir, l'icône (une esperluette en Fira Code) et la ligne de sw.js qui supprime signe-v3.
 - Ce que j'ai compris : sans la correction de sw.js, les téléphones seraient restés sur l'ancienne version, parce que sw.js cherche d'abord dans signe-v1, y trouve l'ancienne page et s'arrête là, sans regarder dans signe-v2.
