@@ -4,7 +4,7 @@ Prénom : Elliot
 
 Sujet : Un signe par jour
 
-Fonction personnelle : Partager l'article. Sur téléphone, le bouton « Partager » propose d'envoyer le lien de l'article du jour. Là où il n'y a pas de menu de partage, il copie le lien et affiche « Adresse copiée. »
+Fonction personnelle : Partager l'article. Sur téléphone, le bouton « Partager » propose d'envoyer le lien de l'article du jour. Sur ordinateur, ou là où il n'y a pas de menu de partage, il copie le lien et affiche « Adresse copiée. »
 
 Application : https://oeuvre-elliot.techniques-graphiques.be/
 
