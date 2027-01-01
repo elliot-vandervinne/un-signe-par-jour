@@ -27,3 +27,11 @@
 - Deuxième échec : les boutons du menu ne marchaient plus parce que j'avais enlevé data-ecran, et app.js ne trouvait plus aucun bouton et les clics ne faisaient rien. Je l'ai corrigé en remplaçant ".data-ecran" par "[data-ecran]" dans app.js.
 - Erreur de l'assistant : il a retiré mon icône sans me dire de corriger le manifeste.
 - Ce que j'ai compris : l'appli s'ouvre sans internet parce que sw.js a gardé les fichiers dans le cache, au moment où j'ai ouvert l'app pour la première fois.
+
+## Vendredi 1er janvier 2027 - CLAUDE.md et mise à jour de l'appli
+- Objectif : finir l'examen.
+- Demandes à l'assistant : expliquer un peu de code, tester sw.js, envoyer sur GitHub et en ligne.
+- Échecs : dans CLAUDE.md, j'avais écrit que tout le monde peut enregistrer dans le carnet, alors que sans la clé on peut seulement lire les signes.
+- Erreur de l'assistant : il m'avait dit de changer seulement le nom signe-v1, mais il fallait aussi supprimer l'ancien cache.
+- Corrections : dans sw.js, j'ai changé la version et supprimé la version précédente.
+- Ce que j'ai compris : sans la correction, les téléphones seraient restés sur l'ancienne version, parce que sw.js cherche d'abord dans signe-v1, y trouve l'ancienne page et s'arrête là, sans regarder dans signe-v2.
